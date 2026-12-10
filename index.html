@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101512"><meta name="description" content="VEGA SHOP — متجرك للمنتجات الرقمية">
+  <title>VEGA SHOP | متجرك الرقمي</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="VEGA SHOP"><span class="brand-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 62 35 96 23 73 50 96 77 62 65 50 97 38 65 4 77 27 50 4 23 38 35Z"/><path class="mark-cut" d="M28 34 50 75 72 34 60 34 50 54 40 34Z"/><path class="mark-g" d="M66 43a17 17 0 1 0 0 15h-12v-8h22v19h-8v-5a25 25 0 1 1 0-31z"/></svg></span><span class="brand-name" dir="ltr">VEGA <b>SHOP</b></span></a>
+  <nav class="main-nav"><a href="#home" class="active">الرئيسية</a><a href="#products">المنتجات</a><a href="#why">لماذا VEGA؟</a><a href="#contact">تواصل معنا</a></nav>
+  <div class="header-actions"><button class="icon-btn" id="cartOpen" aria-label="فتح السلة">🛒 <span id="cartCount">0</span></button><button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button></div>
+</header>
+<main>
+  <section class="hero section-wrap" id="home">
+    <div class="hero-copy reveal"><div class="eyebrow"><span class="pulse-dot"></span> عالمك الرقمي يبدأ من هنا</div>
+      <h1>كل اللي تحتاجه<br><span class="gradient-text">لعالمك الرقمي.</span></h1>
+      <p>اكتشف منتجات رقمية مختارة بعناية، بتجربة بسيطة وسريعة وهوية مختلفة.</p>
+      <div class="hero-buttons"><a class="btn btn-primary" href="#products">اكتشف المنتجات <span>←</span></a><a class="btn btn-ghost" href="#why">اكتشف VEGA</a></div>
+      <div class="hero-stats"><div><strong>100%</strong><small>تجربة رقمية</small></div><i></i><div><strong>24/7</strong><small>متجرك متاح</small></div><i></i><div><strong>VEGA</strong><small>اختيارك الذكي</small></div></div>
+    </div>
+    <div class="hero-art reveal"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="star-core"><svg viewBox="0 0 100 100"><path d="M50 3 62 35 96 23 73 50 96 77 62 65 50 97 38 65 4 77 27 50 4 23 38 35Z"/><path class="inner-v" d="M28 34 50 76 72 34 59 34 50 55 41 34Z"/><path class="inner-g" d="M68 42a17 17 0 1 0 0 16h-12v-8h22v20h-8v-5a25 25 0 1 1 0-34z"/></svg></div><span class="float-chip chip-top">DIGITAL • STORE</span><span class="float-chip chip-bottom">FUTURE IS NOW</span><div class="art-glow"></div></div>
+  </section>
+  <section class="ticker"><div>VEGA SHOP <span>✦</span> DIGITAL PRODUCTS <span>✦</span> SMART CHOICES <span>✦</span> VEGA SHOP <span>✦</span> DIGITAL PRODUCTS <span>✦</span></div></section>
+  <section class="products-section section-wrap" id="products">
+    <div class="section-heading"><div><div class="eyebrow">اكتشف مجموعتنا</div><h2>كل المنتجات في <span class="gradient-text">مكان واحد</span></h2><p>ابحث عن المنتج اللي بتدور عليه بسهولة.</p></div>
+      <div class="product-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث باسم المنتج..." autocomplete="off"></label></div></div>
+    <div class="product-grid" id="productGrid"></div><div class="empty-state hidden" id="emptyState">مفيش منتجات مطابقة لبحثك حاليًا.</div>
+    <div class="empty-state hidden" id="loadingState">جاري تحميل المنتجات...</div>
+  </section>
+  <section class="why-section section-wrap" id="why"><div class="why-panel"><div class="why-symbol">VG</div><div><div class="eyebrow">WHY VEGA SHOP</div><h2>تجربة رقمية<br><span class="gradient-text">بشكل مختلف.</span></h2><p>بنشتغل على تجربة واضحة وسهلة، من اكتشاف المنتج لحد التواصل وإتمام الطلب.</p></div><div class="why-points"><div><b>01</b><span>واجهة بسيطة وواضحة</span></div><div><b>02</b><span>كل المنتجات في صفحة واحدة</span></div><div><b>03</b><span>متوافق مع الموبايل والكمبيوتر</span></div></div></div></section>
+</main>
+<footer id="contact"><a class="brand" href="#home"><span class="brand-mark small"><svg viewBox="0 0 100 100"><path d="M50 3 62 35 96 23 73 50 96 77 62 65 50 97 38 65 4 77 27 50 4 23 38 35Z"/><path class="mark-cut" d="M28 34 50 75 72 34 60 34 50 54 40 34Z"/></svg></span><span class="brand-name" dir="ltr">VEGA <b>SHOP</b></span></a><p>متجرك الرقمي.. على طريقتك.</p><span class="copyright">© 2026 VEGA SHOP. جميع الحقوق محفوظة.</span></footer>
+<div class="cart-overlay" id="cartOverlay"></div><aside class="cart-drawer" id="cartDrawer"><div class="cart-head"><h3>سلة المشتريات</h3><button class="close-cart" id="cartClose">✕</button></div><div id="cartItems" class="cart-items"><div class="cart-empty">السلة لسه فاضية</div></div><div class="cart-bottom"><div class="total-line"><span>الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div><button class="btn btn-primary full" id="checkoutBtn">شراء المنتجات</button><small>إتمام الطلب حاليًا عن طريق التواصل؛ الدفع الإلكتروني يُضاف لاحقًا.</small></div></aside>
+<div class="image-lightbox" id="imageLightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="إغلاق الصورة">✕</button>
+  <img id="lightboxImage" src="" alt="" />
+  <p id="lightboxCaption"></p>
+</div>
+<div class="toast" id="toast"></div><script src="js/config.js"></script><script src="js/app.js"></script>
+</body></html>
