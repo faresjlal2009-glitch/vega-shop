@@ -1,196 +1,80 @@
-let products = [];
-let cart = [];
-const CART_STORAGE_KEY = "vega_shop_cart_v1";
-const grid = document.getElementById("productGrid");
-const empty = document.getElementById("emptyState");
-
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
+let products=[], cart=[];
+const grid=document.getElementById("productGrid"), empty=document.getElementById("emptyState");
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return Number(n).toLocaleString("ar-EG",{maximumFractionDigits:2})+" ج.م"}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function renderProducts(){
+ const q=(document.getElementById("searchInput").value||"").trim().toLocaleLowerCase("ar");
+ const filtered=products.filter(p=>(`${p.name} ${p.description||""}`).toLocaleLowerCase("ar").includes(q));
+ grid.innerHTML=filtered.map(p=>`<article class="product-card">
+   <div class="product-photo">${p.image?`<button class="product-image-trigger" type="button" data-image="${safe(p.image)}" data-image-name="${safe(p.name)}" aria-label="تكبير صورة ${safe(p.name)}"><img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy"></button>`:`<span class="product-fallback">✦</span>`}</div>
+   <h3>${safe(p.name)}</h3><p>${safe(p.description||"")}</p>
+   <div class="product-foot"><strong class="price">${money(p.price)}</strong></div>
+   <div class="product-actions"><button class="btn btn-primary add-to-cart" data-add="${safe(p.id)}">إضافة إلى السلة</button><button class="btn btn-ghost buy-now" data-buy="${safe(p.id)}">شراء الآن</button></div>
+ </article>`).join("");
+ empty.classList.toggle("hidden",filtered.length!==0);
+ grid.querySelectorAll(".product-card").forEach((card,index)=>{card.style.setProperty("--card-index",index);card.classList.add("reveal-card")});
 }
-function money(value) {
-  return Number(value || 0).toLocaleString("ar-EG", { maximumFractionDigits: 2 }) + " ج.م";
+async function loadProducts(){
+ document.getElementById("loadingState").classList.remove("hidden");
+ try{
+  // على الجهاز: اقرأ المنتجات مباشرة من قاعدة البيانات المحلية عبر Express.
+  // على GitHub Pages: مسار API غير موجود، فنقرأ نسخة المنتجات المنشورة.
+  const r=await fetch("/api/products",{cache:"no-store"});
+  if(!r.ok)throw new Error("Local API unavailable");
+  products=await r.json();
+  if(!Array.isArray(products))throw new Error("Invalid local products data");
+ }catch(localError){
+  try{
+   const r=await fetch("products.json",{cache:"no-store"});
+   if(!r.ok)throw new Error("تعذر تحميل المنتجات");
+   products=await r.json();
+   if(!Array.isArray(products))products=[];
+  }catch(e){products=[];toast("تعذر تحميل المنتجات حاليًا");}
+ }
+ document.getElementById("loadingState").classList.add("hidden");renderProducts();
 }
-function toast(message) {
-  const element = document.getElementById("toast");
-  element.textContent = message;
-  element.classList.add("show");
-  setTimeout(() => element.classList.remove("show"), 2400);
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+const lightbox=document.getElementById("imageLightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+const lightboxCaption=document.getElementById("lightboxCaption");
+function openImage(src,name){
+ lightboxImage.src=src;lightboxImage.alt=name||"صورة المنتج";lightboxCaption.textContent=name||"";
+ lightbox.classList.add("show");lightbox.setAttribute("aria-hidden","false");document.body.classList.add("lightbox-open");
+ document.getElementById("lightboxClose").focus();
 }
-function getProductKey(product) {
-  return String(product.id ?? product.name);
+function closeImage(){
+ lightbox.classList.remove("show");lightbox.setAttribute("aria-hidden","true");document.body.classList.remove("lightbox-open");
+ lightboxImage.src="";
 }
-function saveCart() {
-  try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
-}
-function renderProducts() {
-  const query = (document.getElementById("searchInput").value || "").trim().toLocaleLowerCase("ar");
-  const filtered = products.filter(product =>
-    (`${product.name} ${product.description || ""}`).toLocaleLowerCase("ar").includes(query)
-  );
-  grid.innerHTML = filtered.map(product => `<article class="product-card">
-    <div class="product-photo">${product.image
-      ? `<button class="product-image-trigger" type="button" data-image="${safe(product.image)}" data-image-name="${safe(product.name)}" aria-label="تكبير صورة ${safe(product.name)}"><img src="${safe(product.image)}" alt="${safe(product.name)}" loading="lazy"></button>`
-      : `<span class="product-fallback">✦</span>`}</div>
-    <h3>${safe(product.name)}</h3><p>${safe(product.description || "")}</p>
-    <div class="product-foot"><strong class="price">${money(product.price)}</strong></div>
-    <div class="product-actions">
-      <button class="btn btn-primary add-to-cart" type="button" data-add="${safe(product.id)}">إضافة إلى السلة</button>
-      <button class="btn btn-ghost buy-now" type="button" data-buy="${safe(product.id)}">شراء الآن</button>
-    </div>
-  </article>`).join("");
-  empty.classList.toggle("hidden", filtered.length !== 0);
-}
-async function loadProducts() {
-  document.getElementById("loadingState").classList.remove("hidden");
-  try {
-    const response = await fetch("/api/products", { cache: "no-store" });
-    if (!response.ok) throw new Error("Local API unavailable");
-    products = await response.json();
-    if (!Array.isArray(products)) throw new Error("Invalid local products data");
-  } catch (_) {
-    try {
-      const response = await fetch("products.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Could not load products");
-      products = await response.json();
-      if (!Array.isArray(products)) products = [];
-    } catch (_) {
-      products = [];
-      toast("تعذر تحميل المنتجات حاليًا");
-    }
-  }
-  // استرجاع بيانات المنتجات الحالية فقط من السلة المحفوظة.
-  cart = cart.map(item => {
-    const current = products.find(product => getProductKey(product) === String(item.id));
-    return current ? { id: getProductKey(current), name: current.name, price: Number(current.price) || 0 } : null;
-  }).filter(Boolean);
-  saveCart();
-  document.getElementById("loadingState").classList.add("hidden");
-  renderProducts();
-  renderCart();
-}
-document.getElementById("searchInput").addEventListener("input", renderProducts);
-
-// تكبير صورة المنتج.
-const lightbox = document.getElementById("imageLightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxCaption = document.getElementById("lightboxCaption");
-function openImage(source, name) {
-  lightboxImage.src = source;
-  lightboxImage.alt = name || "صورة المنتج";
-  lightboxCaption.textContent = name || "";
-  lightbox.classList.add("show");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lightbox-open");
-  document.getElementById("lightboxClose").focus();
-}
-function closeImage() {
-  lightbox.classList.remove("show");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("lightbox-open");
-  lightboxImage.src = "";
-}
-document.getElementById("lightboxClose").addEventListener("click", closeImage);
-lightbox.addEventListener("click", event => { if (event.target === lightbox) closeImage(); });
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && lightbox.classList.contains("show")) closeImage();
+document.getElementById("lightboxClose").addEventListener("click",closeImage);
+lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeImage()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lightbox.classList.contains("show"))closeImage()});
+grid.addEventListener("click",e=>{
+ const image=e.target.closest("[data-image]");
+ if(image){openImage(image.dataset.image,image.dataset.imageName);return}
+ const add=e.target.closest("[data-add]"), buy=e.target.closest("[data-buy]");
+ if(add){const p=products.find(x=>String(x.id)===add.dataset.add);if(p){cart.push(p);renderCart();toast("تمت إضافة المنتج للسلة")}}
+ if(buy){const p=products.find(x=>String(x.id)===buy.dataset.buy);if(p)sendOrder([p])}
 });
-
-// السلة: كل منتج يظهر مرة واحدة مع إمكانية زيادة وتقليل الكمية.
-function addToCart(product) {
-  const key = getProductKey(product);
-  const existing = cart.find(item => item.id === key);
-  if (existing) existing.quantity += 1;
-  else cart.push({ id: key, name: product.name, price: Number(product.price) || 0, quantity: 1 });
-  saveCart();
-  renderCart();
-  toast("تمت إضافة المنتج للسلة");
+function renderCart(){
+ document.getElementById("cartCount").textContent=cart.length;
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-row"><div><b>${safe(p.name)}</b><small>${money(p.price)}</small></div><button class="remove-item" data-remove="${i}">حذف</button></div>`).join(""):'<div class="cart-empty">السلة لسه فاضية</div>';
+ document.getElementById("cartTotal").textContent=money(cart.reduce((s,p)=>s+Number(p.price),0));
 }
-function renderCart() {
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-  document.getElementById("cartCount").textContent = count;
-  document.getElementById("cartItems").innerHTML = cart.length ? cart.map(item => `
-    <div class="cart-row">
-      <div class="cart-product-info"><b>${safe(item.name)}</b><small>${money(item.price)} للقطعة</small>
-        <div class="quantity-controls">
-          <button type="button" data-quantity="-1" data-id="${safe(item.id)}" aria-label="تقليل الكمية">−</button>
-          <span>${item.quantity}</span>
-          <button type="button" data-quantity="1" data-id="${safe(item.id)}" aria-label="زيادة الكمية">+</button>
-        </div>
-      </div>
-      <div class="cart-product-side"><strong>${money(item.price * item.quantity)}</strong>
-        <button class="remove-item" type="button" data-remove="${safe(item.id)}">حذف</button>
-      </div>
-    </div>`).join("") : '<div class="cart-empty">السلة لسه فاضية</div>';
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  document.getElementById("cartTotal").textContent = money(total);
+const drawer=document.getElementById("cartDrawer"),overlay=document.getElementById("cartOverlay");
+function openCart(){drawer.classList.add("open");overlay.classList.add("show")}function closeCart(){drawer.classList.remove("open");overlay.classList.remove("show")}
+document.getElementById("cartOpen").onclick=openCart;document.getElementById("cartClose").onclick=closeCart;overlay.onclick=closeCart;
+document.getElementById("cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;cart.splice(Number(b.dataset.remove),1);renderCart()});
+function sendOrder(items){
+ const number=window.VEGA_WHATSAPP_NUMBER||"";
+ if(!number){toast("زر الطلب جاهز؛ أضف رقم واتساب المتجر في js/config.js");return}
+ const lines=items.map(p=>`• ${p.name} — ${money(p.price)}`).join("\n");
+ const total=items.reduce((s,p)=>s+Number(p.price),0);
+ const msg=`مرحبًا VEGA SHOP، أريد طلب:\n${lines}\nالإجمالي: ${money(total)}`;
+ window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
 }
-const drawer = document.getElementById("cartDrawer");
-const overlay = document.getElementById("cartOverlay");
-function openCart() { drawer.classList.add("open"); overlay.classList.add("show"); }
-function closeCart() { drawer.classList.remove("open"); overlay.classList.remove("show"); }
-document.getElementById("cartOpen").onclick = openCart;
-document.getElementById("cartClose").onclick = closeCart;
-overlay.onclick = closeCart;
-
-document.getElementById("cartItems").addEventListener("click", event => {
-  const removeButton = event.target.closest("[data-remove]");
-  const quantityButton = event.target.closest("[data-quantity]");
-  if (removeButton) {
-    cart = cart.filter(item => item.id !== removeButton.dataset.remove);
-  } else if (quantityButton) {
-    const item = cart.find(entry => entry.id === quantityButton.dataset.id);
-    if (item) {
-      item.quantity += Number(quantityButton.dataset.quantity);
-      if (item.quantity <= 0) cart = cart.filter(entry => entry.id !== item.id);
-    }
-  } else return;
-  saveCart();
-  renderCart();
-});
-
-function sendOrder(items) {
-  const number = String(window.VEGA_WHATSAPP_NUMBER || "").replace(/\D/g, "");
-  if (!number) {
-    toast("رقم واتساب المتجر غير مضبوط في ملف js/config.js");
-    return;
-  }
-  const lines = items.map(item =>
-    `• ${item.name} × ${item.quantity || 1} — ${money(item.price * (item.quantity || 1))}`
-  ).join("\n");
-  const total = items.reduce((sum, item) => sum + Number(item.price) * (item.quantity || 1), 0);
-  const message = `مرحبًا VEGA SHOP، أريد تأكيد الطلب:\n${lines}\nالإجمالي: ${money(total)}\n\nمن فضلكم أكدوا لي تفاصيل الاستلام والدفع.`;
-  const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-grid.addEventListener("click", event => {
-  const imageButton = event.target.closest("[data-image]");
-  if (imageButton) { openImage(imageButton.dataset.image, imageButton.dataset.imageName); return; }
-  const addButton = event.target.closest("[data-add]");
-  const buyButton = event.target.closest("[data-buy]");
-  if (addButton) {
-    const product = products.find(item => String(item.id) === addButton.dataset.add);
-    if (product) addToCart(product);
-  }
-  if (buyButton) {
-    const product = products.find(item => String(item.id) === buyButton.dataset.buy);
-    if (product) sendOrder([{ id: getProductKey(product), name: product.name, price: Number(product.price) || 0, quantity: 1 }]);
-  }
-});
-document.getElementById("checkoutBtn").onclick = () => {
-  if (!cart.length) { toast("السلة فارغة"); return; }
-  sendOrder(cart);
-};
-document.getElementById("menuToggle").onclick = () => document.querySelector(".main-nav").classList.toggle("show");
-
-// تحميل السلة المحفوظة بعد فتح الصفحة.
-try {
-  const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
-  if (Array.isArray(saved)) cart = saved.filter(item =>
-    item && typeof item.id === "string" && Number.isFinite(Number(item.price)) &&
-    Number.isFinite(Number(item.quantity)) && Number(item.quantity) > 0
-  ).map(item => ({ id: item.id, name: String(item.name || ""), price: Number(item.price), quantity: Math.floor(Number(item.quantity)) }));
-} catch (_) { cart = []; }
-renderCart();
-loadProducts();
+document.getElementById("checkoutBtn").onclick=()=>{if(!cart.length){toast("السلة فارغة");return}sendOrder(cart)};
+document.getElementById("menuToggle").onclick=()=>document.querySelector(".main-nav").classList.toggle("show");
+document.querySelectorAll(".main-nav a").forEach(link=>link.addEventListener("click",()=>document.querySelector(".main-nav").classList.remove("show")));
+renderCart();loadProducts();

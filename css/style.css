@@ -33,12 +33,57 @@
 body.lightbox-open{overflow:hidden}
 @media(max-width:650px){.image-lightbox{padding:65px 12px 22px}.image-lightbox>img{max-width:100%;max-height:calc(100vh - 120px)}.lightbox-close{top:12px;left:12px}}
 
-/* تحسينات سلة VEGA SHOP */
-.cart-row{align-items:flex-start}
-.cart-product-info{min-width:0;flex:1}
-.cart-product-info>b{display:block;line-height:1.7}
-.cart-product-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;white-space:nowrap}
-.cart-product-side>strong{color:var(--mint);font-size:12px}
-.quantity-controls{display:flex;align-items:center;gap:12px;margin-top:10px;width:max-content;background:#0d1711;border:1px solid var(--line);border-radius:9px;padding:4px 8px}
-.quantity-controls button{width:25px;height:25px;border:0;border-radius:6px;background:#204633;color:var(--mint);font-size:18px;cursor:pointer;line-height:1}
-.quantity-controls span{min-width:14px;text-align:center;font-size:12px}
+/* VEGA SHOP — Minimal White identity */
+:root{--bg:#fff;--panel:#fff;--panel2:#f5f6f7;--green:#17191c;--mint:#17191c;--text:#17191c;--muted:#777d85;--line:#e7e9ec;--font-ar:Makkah,Arial,sans-serif;--font-en:Alqabas,Arial,sans-serif;--body-font:'Cairo',Arial,sans-serif}
+body{background:var(--bg);color:var(--text);font-family:var(--body-font)}
+.site-header{background:rgba(23,25,28,.97);border-bottom:1px solid #303238;color:#fff}
+.brand-mark{background:#fff;border-radius:12px;box-shadow:none}
+.brand-mark svg{fill:#17191c;width:27px}
+.brand-mark.small svg{width:23px}
+.brand-name{color:#fff}.brand-name b{color:#cfd2d6}
+.main-nav{color:#d2d4d8}.main-nav a:hover,.main-nav a.active{color:#fff}
+.icon-btn{background:#303238;color:#fff;border:1px solid #454950}.icon-btn span{color:#fff}
+.menu-toggle{color:#fff}
+.admin-link{color:#fff;border-color:#686d75}
+.eyebrow{color:#555b63}.pulse-dot{background:#17191c;box-shadow:0 0 0 4px #17191c18}
+h1,h2,h3,.section-heading h2,.why-panel h2,.cart-head h3,.admin-card h2,.manager-card h2{font-family:var(--font-ar),var(--body-font)}
+[dir="ltr"],.brand-name,.price,.hero-stats strong,.float-chip,.ticker,.product-foot .price{font-family:var(--font-en),var(--body-font)}
+p,small,label,input,button,.main-nav,.eyebrow,.product-category,.product-card p,.copyright,.footer-support,.cart-bottom>small{font-family:var(--body-font)}
+.gradient-text{background:none;color:#17191c}
+.hero{background:#fff}.hero-copy>p,.section-heading p{color:#777d85}
+.hero-art{filter:grayscale(1)}.star-core{background:#17191c;border-radius:34%;filter:drop-shadow(0 18px 35px #17191c20)}.star-core svg{fill:#fff;filter:none}.orbit{border-color:#d9dce0}.orbit-b{border-color:#e6e8eb}.float-chip{color:#34383e;border-color:#dfe2e6;background:#fff}.art-glow{background:#f0f1f3}
+.ticker{background:#17191c;color:#fff}.ticker span{color:#cfd2d6}
+.products-section{background:#fff}.section-heading .eyebrow{color:#777d85}
+.search-box{background:#f5f6f7;border:1px solid #e5e7eb;color:#555}.search-box input{color:#17191c}.search-box input::placeholder{color:#9298a0}
+.product-card{background:#fff;border:1px solid #e7e9ec;box-shadow:0 5px 22px #17191c08}.product-card:hover{border-color:#17191c;box-shadow:0 16px 34px #17191c12}
+.product-photo{height:auto;min-height:0;background:#f5f6f7;border:1px solid #eceef0;overflow:visible;display:block;padding:10px}
+.product-image-trigger{height:auto;display:block;overflow:hidden;border-radius:8px}
+.product-image-trigger img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.product-fallback{display:grid;min-height:150px;place-items:center;color:#17191c}
+.product-category{color:#777d85}.product-card h3{color:#17191c}.product-card p{color:#777d85}
+.product-foot{border-color:#eceef0}.price{color:#17191c}
+.btn{border-radius:9px;transition:transform .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease}
+.btn-primary,.add-btn{background:#17191c;color:#fff;box-shadow:none}.btn-primary:hover,.add-btn:hover{background:#34383e;box-shadow:0 9px 22px #17191c24}
+.btn-ghost{background:#fff;border:1px solid #d9dce0;color:#17191c}.btn-ghost:hover{background:#f5f6f7;border-color:#17191c;color:#17191c}
+.why-section{display:none!important}
+footer{background:#f5f6f7;border-top:1px solid #e7e9ec;color:#17191c;padding:38px 6%;align-items:flex-start}
+footer .brand-name{color:#17191c}footer .brand-name b{color:#777d85}footer p{color:#777d85}
+.footer-support{display:grid;gap:8px;max-width:440px}.footer-support strong{font-family:var(--font-ar);font-size:20px}.footer-support p{margin:0 0 8px;font-size:13px;line-height:1.9}.support-link{display:inline-flex;flex-wrap:wrap;gap:10px;width:max-content;max-width:100%;font-size:12px}
+footer .copyright{color:#777d85;margin-right:auto;font-size:11px}
+.cart-overlay{background:#17191c80}.cart-drawer{background:#fff;color:#17191c;border-right:1px solid #e7e9ec;box-shadow:0 0 50px #17191c20}.cart-head{border-color:#e7e9ec}.close-cart{color:#17191c}.cart-row{border-color:#eceef0}.cart-row small,.cart-empty{color:#777d85}.remove-item{color:#b42318}.cart-bottom{border-color:#e7e9ec}.total-line strong{color:#17191c}.cart-bottom>small{color:#777d85}
+.toast{background:#17191c;color:#fff}
+.image-lightbox{background:#17191cf2}.image-lightbox p{color:#fff}.lightbox-close{background:#fff;color:#17191c;border-color:#fff}.lightbox-close:hover{background:#e9eaec}
+/* Shared admin/manager visual identity */
+.admin-body{background:#fff;color:#17191c}.admin-card,.manager-card{background:#fff!important;border:1px solid #e7e9ec!important;color:#17191c}.admin-card label,.manager-card label{color:#555b63!important}.admin-card input,.admin-card textarea,.admin-card select,.manager-card input,.manager-card textarea{background:#f5f6f7!important;border:1px solid #e1e4e8!important;color:#17191c!important}.admin-item,.manager-product{background:#f5f6f7!important;border-color:#e7e9ec!important}.admin-item-info b,.manager-info b{color:#17191c}.admin-item-info small,.manager-info small{color:#777d85!important}.admin-item-icon,.manager-placeholder{background:#e9eaec!important;color:#17191c!important}.admin-item-actions button,.manager-actions button{background:#17191c!important;color:#fff!important}.admin-item-actions .delete,.manager-actions .del{background:#fff!important;color:#b42318!important;border:1px solid #f0c7c4!important}.demo-badge,.admin-warning{background:#f5f6f7;color:#555b63;border-color:#e1e4e8}.local-only{background:#f5f6f7;border-color:#e1e4e8;color:#17191c}.status,.admin-list-head span{color:#17191c}
+/* Motion */
+.reveal{animation:vegaRise .75s cubic-bezier(.2,.7,.2,1) both}
+.reveal-card{animation:vegaCard .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--card-index,0)*45ms)}
+.product-card,.brand-mark,.icon-btn,.menu-toggle,.main-nav a,.support-link{transition:all .25s ease}
+.brand:hover .brand-mark{transform:rotate(-7deg) scale(1.06)}
+button:active,.btn:active,.icon-btn:active{transform:scale(.97)}
+.product-image-trigger:hover img{transform:scale(1.025)}
+@keyframes vegaRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vegaCard{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:650px){.main-nav{background:#17191c;color:#fff}.main-nav a{color:#e5e7eb}.product-photo{height:auto}.product-image-trigger img{height:auto}.footer-support{width:100%}.support-link{width:100%}footer .copyright{width:100%;margin:0}.hero-art{filter:grayscale(1)}}
+h1:lang(en),h2:lang(en),h3:lang(en),.section-heading h2:lang(en){font-family:var(--font-en),var(--body-font)}
